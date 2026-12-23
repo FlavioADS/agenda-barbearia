@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda da Barbearia</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Agenda da Barbearia</h1>
+  <p id="nextClient" class="next-client"></p>
+</header>
+
+<nav class="tabs">
+  <button data-tab="agenda" class="active">Agenda</button>
+  <button data-tab="novo">Novo horário</button>
+  <button data-tab="pendentes">Solicitações <span id="pendingBadge" class="badge" hidden></span></button>
+  <button data-tab="contatos">Contatos</button>
+  <button data-tab="servicos">Serviços</button>
+</nav>
+
+<main>
+  <!-- AGENDA -->
+  <section id="tab-agenda" class="tab active">
+    <div class="row">
+      <button id="prevDay" class="btn ghost">&larr;</button>
+      <input type="date" id="agendaDate">
+      <button id="nextDay" class="btn ghost">&rarr;</button>
+      <select id="agendaView">
+        <option value="day">Dia</option>
+        <option value="week">Semana</option>
+      </select>
+    </div>
+    <div id="agendaList" class="list"></div>
+  </section>
+
+  <!-- NOVO HORÁRIO -->
+  <section id="tab-novo" class="tab">
+    <div class="card">
+      <h2>Mensagem rápida</h2>
+      <p class="hint">Como o barbeiro mandaria para o sistema. Ex.: <em>João sexta 15h</em>, <em>Maria amanhã 10h30 barba</em>.</p>
+      <div class="row">
+        <input type="text" id="msgText" placeholder="João sexta 15h" autocomplete="off">
+        <button id="msgParse" class="btn primary">Interpretar</button>
+      </div>
+      <div id="msgResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>Lançar direto no painel</h2>
+      <label>Cliente
+        <input type="text" id="formContactSearch" placeholder="Buscar contato pelo nome" autocomplete="off">
+      </label>
+      <div id="formContactResults" class="list"></div>
+      <p id="formContactChosen" class="hint"></p>
+      <label>Serviço <select id="formService"></select></label>
+      <div class="row">
+        <label>Data <input type="date" id="formDate"></label>
+        <label>Hora <input type="time" id="formTime"></label>
+      </div>
+      <button id="formSave" class="btn primary big">Marcar horário</button>
+      <p id="formFeedback" class="feedback"></p>
+    </div>
+  </section>
+
+  <!-- SOLICITAÇÕES -->
+  <section id="tab-pendentes" class="tab">
+    <p class="hint">Pedidos que chegaram pelo WhatsApp (número comercial) aguardando sua aprovação.</p>
+    <div id="pendingList" class="list"></div>
+  </section>
+
+  <!-- CONTATOS -->
+  <section id="tab-contatos" class="tab">
+    <div class="card">
+      <h2>Importar contatos do iPhone</h2>
+      <p class="hint">No iPhone: app <strong>Contatos</strong> &rarr; listas &rarr; toque e segure em
+      "Todos os Contatos" &rarr; <strong>Exportar</strong> (nome e todos os telefones) &rarr;
+      Salvar em Arquivos. Ou, no computador: icloud.com/contacts &rarr; Selecionar Todos os
+      Contatos &rarr; Exportar vCard. Depois escolha o arquivo <strong>.vcf</strong> aqui.</p>
+      <input type="file" id="vcfFile" accept=".vcf,text/vcard,text/x-vcard">
+      <button id="vcfImport" class="btn primary">Importar contatos</button>
+      <p id="importFeedback" class="feedback"></p>
+    </div>
+    <div class="card">
+      <h2>Cadastrar contato</h2>
+      <label>Nome <input type="text" id="contactName" placeholder="Nome do cliente"></label>
+      <label>Telefone (com DDD) <input type="tel" id="contactPhone" placeholder="(11) 98765-4321"></label>
+      <button id="contactSave" class="btn primary big">Salvar contato</button>
+      <p id="contactFeedback" class="feedback"></p>
+    </div>
+    <input type="search" id="contactSearch" placeholder="Buscar contato...">
+    <p id="contactCount" class="hint"></p>
+    <div id="contactList" class="list"></div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="tab-servicos" class="tab">
+    <div id="serviceList" class="list"></div>
+    <div class="card">
+      <h2>Novo serviço</h2>
+      <label>Nome <input type="text" id="serviceName" placeholder="Ex.: Pigmentação"></label>
+      <div class="row">
+        <label>Duração (min) <input type="number" id="serviceDuration" min="5" step="5" value="30"></label>
+        <label>Preço (R$) <input type="number" id="servicePrice" min="0" step="0.01" placeholder="Opcional"></label>
+      </div>
+      <button id="serviceSave" class="btn primary big">Salvar serviço</button>
+      <p id="serviceFeedback" class="feedback"></p>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

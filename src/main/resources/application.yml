@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: agenda-barbearia
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  jpa:
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+app:
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    password: ${ADMIN_PASSWORD:admin}
+  business:
+    open-time: ${BUSINESS_OPEN_TIME:08:00}
+    close-time: ${BUSINESS_CLOSE_TIME:20:00}
+  whatsapp:
+    verify-token: ${WHATSAPP_VERIFY_TOKEN:}
+    access-token: ${WHATSAPP_ACCESS_TOKEN:}
+    phone-number-id: ${WHATSAPP_PHONE_NUMBER_ID:}
+    app-secret: ${WHATSAPP_APP_SECRET:}
+    barber-phone: ${WHATSAPP_BARBER_PHONE:}
+    graph-api-version: ${WHATSAPP_GRAPH_API_VERSION:v21.0}
